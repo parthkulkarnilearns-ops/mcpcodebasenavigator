@@ -41,6 +41,12 @@ class Settings(BaseSettings):
     # MCP server
     mcp_server_name: str = "mcp-codebase-navigator"
 
+    # Local Ollama agent
+    ollama_base_url: str = "http://localhost:11434"
+    ollama_model: str = "qwen3:4b"
+    ollama_timeout: float = Field(default=120.0, ge=5.0, le=600.0)
+    agent_max_steps: int = Field(default=8, ge=1, le=20)
+
     @field_validator("github_token", mode="before")
     @classmethod
     def normalize_empty_token(cls, value: object) -> str | None:

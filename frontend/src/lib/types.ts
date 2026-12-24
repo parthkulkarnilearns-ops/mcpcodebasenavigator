@@ -161,3 +161,84 @@ export interface ApiErrorPayload {
     details?: Record<string, unknown>;
   };
 }
+
+export interface AgentMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface AgentToolTrace {
+  tool_name: string;
+  arguments: Record<string, unknown>;
+  duration_ms: number;
+  is_error: boolean;
+  summary: string;
+}
+
+export interface AgentChatRequest {
+  owner: string;
+  repo: string;
+  message: string;
+  history: AgentMessage[];
+  model?: string;
+}
+
+export interface AgentChatResponse {
+  answer: string;
+  model: string;
+  repository: string;
+  tool_calls: AgentToolTrace[];
+  citations: string[];
+  iterations: number;
+  duration_ms: number;
+}
+
+export interface OllamaStatusResponse {
+  available: boolean;
+  base_url: string;
+  default_model: string;
+  models: string[];
+  error: string | null;
+}
+
+export interface BugScanRequest {
+  owner: string;
+  repo: string;
+  ref?: string;
+  max_files?: number;
+  use_ai?: boolean;
+  model?: string;
+}
+
+export interface BugFinding {
+  id: string;
+  severity: "critical" | "warning" | "suggestion";
+  category: "security" | "bug" | "reliability" | "hygiene";
+  source: "static" | "ai";
+  rule_id: string;
+  title: string;
+  description: string;
+  recommendation: string;
+  file_path: string;
+  line_number: number | null;
+  snippet: string;
+}
+
+export interface BugScanSummary {
+  critical: number;
+  warning: number;
+  suggestion: number;
+  total: number;
+}
+
+export interface BugScanResponse {
+  repository: string;
+  ref: string;
+  files_scanned: number;
+  total_files_in_repo: number;
+  duration_ms: number;
+  ai_used: boolean;
+  ai_model: string | null;
+  summary: BugScanSummary;
+  findings: BugFinding[];
+}

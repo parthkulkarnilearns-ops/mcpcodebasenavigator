@@ -343,18 +343,22 @@ class GitHubService:
             pushed_at=gh_repo.pushed_at,
         )
 
-    def _compute_languages(self, raw_languages: dict[str, int]) -> tuple[list[LanguageStat], int]:
-        total = sum(max(0, int(v)) for v in raw_languages.values())
+    def _compute_languages(self, raw_languages: dict[str, Any]) -> tuple[list[LanguageStat], int]:
+        numeric_langs = {
+            str(name): count
+            for name, count in raw_languages.items()
+            if isinstance(count, int) and not isinstance(count, bool) and count > 0
+        }
+        total = sum(numeric_langs.values())
         if total <= 0:
             return [], 0
         stats = [
             LanguageStat(
                 name=name,
-                bytes=int(count),
-                percentage=round((int(count) / total) * 100, 2),
+                bytes=count,
+                percentage=round((count / total) * 100, 2),
             )
-            for name, count in sorted(raw_languages.items(), key=lambda item: item[1], reverse=True)
-            if int(count) > 0
+            for name, count in sorted(numeric_langs.items(), key=lambda item: item[1], reverse=True)
         ]
         return stats, total
 

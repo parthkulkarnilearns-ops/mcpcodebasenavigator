@@ -1,10 +1,15 @@
 import type {
+  AgentChatRequest,
+  AgentChatResponse,
   ApiErrorPayload,
+  BugScanRequest,
+  BugScanResponse,
   DirectoryContentsResponse,
   FileContentResponse,
   HealthResponse,
   MCPServerInfo,
   MCPToolInvokeResponse,
+  OllamaStatusResponse,
   RateLimitInfo,
   RepoConnectResponse,
   RepoLanguagesResponse,
@@ -143,5 +148,23 @@ export const api = {
         body: JSON.stringify({ arguments: args }),
       }
     );
+  },
+
+  getAgentStatus(): Promise<OllamaStatusResponse> {
+    return request<OllamaStatusResponse>("/agent/status");
+  },
+
+  chatWithAgent(payload: AgentChatRequest): Promise<AgentChatResponse> {
+    return request<AgentChatResponse>("/agent/chat", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
+  scanRepositoryBugs(payload: BugScanRequest): Promise<BugScanResponse> {
+    return request<BugScanResponse>("/bug-hunter/scan", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
   },
 };
