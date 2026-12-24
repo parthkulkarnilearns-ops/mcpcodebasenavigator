@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Brand & semantic palette */
+  --color-primary: #6655d9;
+  --color-primary-hover: #5544c4;
+  --color-secondary: #35a6c9;
+  --color-accent: #f28b72;
+  --color-success: #56a887;
+  --color-warning: #f2c66d;
+
+  /* Soft surface tints */
+  --color-lavender: #e8e5fa;
+  --color-lavender-soft: #f2f0fc;
+  --color-sky-soft: #e6f4f8;
+  --color-coral-soft: #fdeee9;
+  --color-mint-soft: #e8f5ef;
+  --color-butter-soft: #fdf5df;
+
+  /* Neutrals (light-first warm editorial paper) */
+  --color-canvas: #f5f3ef;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #faf9f6;
+  --color-surface-hover: #efece6;
+  --color-border-subtle: #e3dfd6;
+  --color-border-strong: #cfc9bd;
+
+  /* Typography */
+  --color-ink: #263247;
+  --color-ink-secondary: #4c5a72;
+  --color-ink-muted: #68768f;
+
+  /* Accessible dark text on tinted backgrounds */
+  --color-ink-primary: #3f30a3;
+  --color-ink-secondary-brand: #18647d;
+  --color-ink-coral: #9c3d27;
+  --color-ink-mint: #24634a;
+  --color-ink-butter: #75530d;
+
+  /* Code viewer light tokens */
+  --color-code-bg: #fcfbf8;
+  --color-code-gutter: #f2efe9;
+  --color-code-ink: #263247;
+}
+
+:root {
+  color-scheme: light;
+  --scrollbar-track: #f0ede7;
+  --scrollbar-thumb: #c8c1b4;
+  accent-color: #6655d9;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  * {
+    scrollbar-width: auto;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid var(--scrollbar-track);
+  }
+}
+
+html,
+body,
+#root {
+  min-height: 100dvh;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #e8e5fa;
+  color: #263247;
+}
+
+/* Soft subtle paper dot grid for editorial hero */
+.bg-paper-dots {
+  background-image: radial-gradient(rgba(102, 85, 217, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid #6655d9;
+  outline-offset: 2px;
+}
+
+[aria-current="page"] {
+  position: relative;
+}
+
+/* Tasteful warm shadow tokens */
+.shadow-card {
+  box-shadow:
+    0 1px 2px rgba(38, 50, 71, 0.04),
+    0 4px 14px rgba(38, 50, 71, 0.03);
+}
+
+.shadow-card-hover {
+  box-shadow:
+    0 2px 6px rgba(38, 50, 71, 0.06),
+    0 10px 24px rgba(38, 50, 71, 0.05);
+}
+
+@keyframes softEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-enter {
+  animation: softEnter 0.28s ease-out both;
+}
+
+/* Clean markdown prose styling for Documentation Studio */
+.doc-prose h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #263247;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e3dfd6;
+}
+.doc-prose h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #263247;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.doc-prose p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #4c5a72;
+  margin-bottom: 0.75rem;
+}
+.doc-prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 0.75rem;
+  color: #4c5a72;
+  font-size: 0.9rem;
+}
+.doc-prose li {
+  margin-bottom: 0.25rem;
+}
+.doc-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  background-color: #f2f0fc;
+  color: #3f30a3;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+}
+.doc-prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  background-color: #f5f3ef;
+  border: 1px solid #e3dfd6;
+  color: #263247;
+  padding: 0.875rem 1rem;
+  border-radius: 0.625rem;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-enter {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .border-subtle-card {
+    border: 1px solid CanvasText;
+  }
+  [aria-current="page"] {
+    outline: 2px solid Highlight;
+  }
+}
