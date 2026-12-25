@@ -1,124 +1,92 @@
-# MCP Codebase Navigator
+<div align="center">
 
-> **Understand Any Codebase. Detect What Matters. Navigate Smarter.**
+# 🧭 MCP Codebase Navigator
 
-An open-source, AI-powered developer platform that connects to GitHub repositories through the official **Model Context Protocol (MCP)**.
+### Understand Any Codebase. Detect What Matters. Navigate Smarter.
 
----
+An open-source developer platform that explores GitHub repositories,<br>
+with tools exposed through the official **Model Context Protocol (MCP)**.
 
-## Current Status: Phase 1 Complete
+![Status](https://img.shields.io/badge/status-Phase%201%20complete-brightgreen)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS%20v4-06B6D4?logo=tailwindcss&logoColor=white)
 
-Phase 1 delivers the working foundation — no fabricated metrics or fake buttons:
+[Demo](#-demo) · [Features](#-features) · [Quick start](#-quick-start) · [MCP setup](#-use-it-with-an-mcp-client) · [Roadmap](#-roadmap)
 
-- **React + TypeScript + Vite + Tailwind CSS v4** dark-first developer SaaS UI
-- **FastAPI** backend with structured JSON logging, security headers, centralized error handling, and TTL caching
-- **Official MCP Python SDK (`FastMCP`)** server exposing validated read-only tools:
-  - `get_repository_info`
-  - `list_repository_files`
-  - `read_file`
-  - `get_repository_languages`
-- **Public GitHub repository connector** powered by **PyGithub** with live metadata, language breakdown charts (`Recharts`), recursive Git tree explorer, escaped plain-text code previewer, and live rate-limit tracking
-- **Interactive MCP Tool Inspector** inside `/settings` to run registered MCP tools live against any public repository
-- **10 application routes** (Phase 1 active views + transparent Phase 3–7 roadmap views)
-- **Automated test suites** for both backend (`pytest`) and frontend (`vitest` + React Testing Library)
+</div>
 
 ---
 
-## Project Structure
+## 🎬 Demo
 
-```text
-.
-├── .env.example
-├── .gitignore
-├── README.md
-├── backend/
-│   ├── .env.example
-│   ├── pyproject.toml
-│   ├── requirements.txt
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── api/
-│   │   │   ├── router.py
-│   │   │   └── routes/
-│   │   │       ├── health.py
-│   │   │       ├── repositories.py
-│   │   │       └── mcp.py
-│   │   ├── core/
-│   │   │   ├── config.py
-│   │   │   ├── exceptions.py
-│   │   │   ├── logging.py
-│   │   │   └── security.py
-│   │   ├── mcp_server/
-│   │   │   ├── __main__.py
-│   │   │   ├── server.py
-│   │   │   └── registry.py
-│   │   ├── schemas/
-│   │   │   ├── common.py
-│   │   │   ├── mcp.py
-│   │   │   └── repository.py
-│   │   └── services/
-│   │       ├── cache.py
-│   │       └── github_service.py
-│   └── tests/
-│       ├── conftest.py
-│       ├── test_api.py
-│       ├── test_github_service.py
-│       ├── test_mcp_server.py
-│       └── test_security.py
-└── frontend/
-    ├── .env.example
-    ├── index.html
-    ├── package.json
-    ├── tsconfig.json
-    ├── vite.config.ts
-    ├── vitest.config.ts
-    └── src/
-        ├── App.tsx
-        ├── index.css
-        ├── main.tsx
-        ├── components/
-        │   ├── common/
-        │   ├── layout/
-        │   ├── mcp/
-        │   ├── repository/
-        │   └── ui/
-        ├── context/
-        ├── lib/
-        ├── pages/
-        └── test/
+<div align="center">
+
+[![Watch the MCP Codebase Navigator demo](https://img.youtube.com/vi/e3eKhZbyyf0/hqdefault.jpg)](https://youtu.be/e3eKhZbyyf0)
+
+▶️ *Click the image to watch on YouTube*
+
+</div>
+
+## ✨ Features
+
+| | Feature | What you get |
+|---|---|---|
+| 📦 | **Repository overview** | Live metadata for any public GitHub repository |
+| 🌳 | **File explorer** | Recursive Git tree with a safe plain-text code previewer |
+| 📊 | **Language breakdown** | Interactive charts built with Recharts |
+| 🧪 | **MCP Tool Inspector** | Run the registered MCP tools live from `/settings` |
+| ⏱️ | **Rate-limit tracking** | See your remaining GitHub API quota |
+| 🛡️ | **Read-only by design** | Repository code is never executed or modified |
+
+## 🔧 MCP tools
+
+| Tool | Purpose |
+|---|---|
+| `get_repository_info` | Fetch details about a repository |
+| `list_repository_files` | List the files in a repository |
+| `read_file` | Read the contents of a file |
+| `get_repository_languages` | Get the language breakdown |
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    UI["React + Vite UI"] -->|REST| API["FastAPI backend"]
+    Client["MCP client"] -->|stdio| MCP["FastMCP server"]
+    API --> Service["GitHub service<br/>(PyGithub + TTL cache)"]
+    MCP --> Service
+    Service --> GitHub["GitHub API"]
 ```
 
----
+## 🚀 Quick start
 
-## Quick Start
+You'll need Python, Node.js with npm, and Git.
 
-### 1. Backend (FastAPI + MCP Server)
+```bash
+git clone https://github.com/aaryapurohit22-bit/mcpcodebasenavigator.git
+cd mcpcodebasenavigator
+```
+
+### 1. Backend
 
 ```bash
 cd backend
 python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-# macOS/Linux:
-# source .venv/bin/activate
+source .venv/bin/activate        # macOS/Linux
+# .venv\Scripts\Activate.ps1     # Windows PowerShell
 
 pip install -r requirements.txt
-cp .env.example .env   # optional; public repos work with no token (60 req/hr)
+cp .env.example .env             # optional
 uvicorn app.main:app --reload --port 8000
 ```
 
-- API root: `http://localhost:8000`
-- Swagger docs: `http://localhost:8000/docs`
-- Health check: `http://localhost:8000/api/v1/health`
+### 2. Frontend
 
-To run the standalone **official MCP server over stdio** (for MCP clients like Claude Desktop / Cursor / Antigravity):
-
-```bash
-cd backend
-python -m app.mcp_server
-```
-
-### 2. Frontend (React + Vite)
+In a second terminal, from the project root:
 
 ```bash
 cd frontend
@@ -126,49 +94,123 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+| Service | URL |
+|---|---|
+| Web app | http://localhost:5173 |
+| API root | http://localhost:8000 |
+| Swagger docs | http://localhost:8000/docs |
+| Health check | http://localhost:8000/api/v1/health |
 
----
+## 🔌 Use it with an MCP client
 
-## Optional Configuration
+To run the MCP server over stdio:
 
-- **`GITHUB_TOKEN`** (in `backend/.env` only — **never** in `frontend/.env`): increases GitHub API rate limits from **60 req/hr** to **5,000 req/hr** for public repositories.
-
----
-
-## Running Tests
-
-### Backend (`pytest`)
 ```bash
 cd backend
-.venv\Scripts\python.exe -m pytest
+python -m app.mcp_server
 ```
 
-### Frontend (`vitest`)
+To add it to a client such as Claude Desktop or Cursor, use a configuration like this, with your own absolute paths:
+
+```json
+{
+  "mcpServers": {
+    "codebase-navigator": {
+      "command": "/absolute/path/to/mcpcodebasenavigator/backend/.venv/bin/python",
+      "args": ["-m", "app.mcp_server"],
+      "env": {
+        "PYTHONPATH": "/absolute/path/to/mcpcodebasenavigator/backend"
+      }
+    }
+  }
+}
+```
+
+On Windows, the Python path ends in `backend\\.venv\\Scripts\\python.exe`.
+
+Then try asking:
+
+- *"What languages does the `owner/repo` repository use?"*
+- *"List the files in `owner/repo` and explain how it's organised."*
+- *"Read the main entry point of `owner/repo` and summarise it."*
+
+## ⚙️ Configuration
+
+| Variable | Required | Description |
+|---|---|---|
+| `GITHUB_TOKEN` | No | Raises the GitHub API limit from 60 to 5,000 requests per hour |
+
+> [!WARNING]
+> Put `GITHUB_TOKEN` in `backend/.env` only. **Never** add it to `frontend/.env`, and never commit it.
+
+## ✅ Running tests
+
 ```bash
-cd frontend
+# Backend (from backend/, with the virtual environment active)
+python -m pytest
+
+# Frontend (from frontend/)
 npm test
 npm run build
 ```
 
+## 🔒 Security
+
+- Credentials stay in backend environment variables and are never sent to the frontend.
+- Invalid repository names, non-GitHub or non-HTTPS URLs, null bytes, backslashes, absolute paths and `..` traversal are rejected.
+- Files are capped at 512 KB, checked for binary content and rendered as escaped plain text.
+- All Phase 1 endpoints and MCP tools are read-only.
+
+## 📁 Project structure
+
+<details>
+<summary>Click to expand</summary>
+
+```text
+.
+├── backend/
+│   ├── app/
+│   │   ├── api/          # REST routes: health, repositories, mcp
+│   │   ├── core/         # config, exceptions, logging, security
+│   │   ├── mcp_server/   # MCP server and tool registry
+│   │   ├── schemas/      # data models
+│   │   ├── services/     # GitHub service and cache
+│   │   └── main.py
+│   ├── tests/
+│   └── requirements.txt
+└── frontend/
+    ├── src/
+    │   ├── components/   # common, layout, mcp, repository, ui
+    │   ├── context/
+    │   ├── lib/
+    │   ├── pages/
+    │   └── test/
+    └── package.json
+```
+
+</details>
+
+## 📍 Roadmap
+
+| Phase | Focus | Status |
+|---|---|---|
+| 1 | Backend, MCP server, GitHub connector, dashboard, tests | ✅ Complete |
+| 2 | Repository scanning, Tree-sitter AST parsing, dependency analysis | ⏳ Planned |
+| 3 | Interactive Architecture Mapper (React Flow) | ⏳ Planned |
+| 4 | AI Bug Hunter | ⏳ Planned |
+| 5 | Documentation Generator | ⏳ Planned |
+| 6 | Ask Your Codebase (hybrid RAG) | ⏳ Planned |
+| 7 | Impact Simulator | ⏳ Planned |
+| 8 | Integration, Docker Compose, CI/CD, deployment | ⏳ Planned |
+
+## 🤝 Contributing
+
+Ideas, bug reports and pull requests are welcome. Please [open an issue](https://github.com/aaryapurohit22-bit/mcpcodebasenavigator/issues) to discuss larger changes first.
+
 ---
 
-## Security Design
+<div align="center">
 
-- Credentials live exclusively in backend environment variables and are never serialized to the frontend.
-- Strict validation rejects invalid owner/repo names, non-HTTPS/non-GitHub URLs, null bytes, backslashes, absolute paths, and `..` traversal segments.
-- Repository files are capped at `512 KB`, checked for binary bytes, rendered as escaped plain text, and never executed.
-- All Phase 1 endpoints and MCP tools are strictly read-only.
+⭐ **If this project helps you, consider giving it a star!** ⭐
 
----
-
-## Roadmap
-
-- **Phase 1 (Complete):** Project setup, FastAPI backend, official MCP SDK server, public GitHub connector, landing page & dashboard shell, tests.
-- **Phase 2:** Repository scanning, Tree-sitter AST parsing, dependency analysis.
-- **Phase 3:** Interactive Architecture Mapper (`React Flow`).
-- **Phase 4:** AI Bug Hunter.
-- **Phase 5:** Documentation Generator.
-- **Phase 6:** Ask Your Codebase (hybrid RAG).
-- **Phase 7:** Impact Simulator.
-- **Phase 8:** Full integration, Docker Compose, CI/CD, deployment.
+</div>
